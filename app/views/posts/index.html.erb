@@ -1,0 +1,10 @@
+<h1>投稿一覧</h1>
+
+<% @posts.each do |post| %>
+  <p><%= link_to post.content, post_path(post) %></p>
+  <p><%= post.user.name %></p>
+  <% if user_signed_in? && current_user == post.user %>
+    <%= link_to "編集", edit_post_path(post) %>
+    <%= button_to "削除", post_path(post), method: :delete %>
+  <% end %>
+<% end %>
